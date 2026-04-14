@@ -49,6 +49,7 @@ This diagram matches the recommender flow: a single song enters the scoring step
 
 
 ---
+![alt text](image-1.png)
 
 ## Getting Started
 
