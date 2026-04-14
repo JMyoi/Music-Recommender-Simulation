@@ -29,6 +29,10 @@ Some prompts to answer:
 
 You can include a simple diagram or bullet list if helpful.
 
+Real-world recommendation systems (like Spotify or YouTube) usually combine collaborative filtering (learning from what similar users play, skip, or like) with content-based signals (the attributes of each song), but my simulation prioritizes a simpler, explainable content-based approach. In this version, each Song uses features including genre, mood, energy, tempo_bpm, valence, danceability, and acousticness, while each UserProfile stores favorite_genre, favorite_mood, target_energy, and likes_acoustic. The recommender computes a weighted score for each song by giving strong points for genre and mood matches, then adding similarity points based on how close the song’s numeric features (especially energy) are to the user’s target values. After every song is scored, the system ranks songs from highest to lowest score and returns the top k recommendations as the final list.
+
+
+
 ---
 
 ## Getting Started
