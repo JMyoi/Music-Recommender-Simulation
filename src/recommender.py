@@ -39,12 +39,32 @@ class Recommender:
         self.songs = songs
 
     def recommend(self, user: UserProfile, k: int = 5) -> List[Song]:
-        # TODO: Implement recommendation logic
-        return self.songs[:k]
+        """Return top k songs ranked by match to user profile."""
+        user_dict = {
+            "favorite_genre": user.favorite_genre,
+            "favorite_mood": user.favorite_mood,
+            "target_energy": user.target_energy,
+        }
+        scored_songs = [
+            (song, *score_song(user_dict, song.__dict__))
+            for song in self.songs
+        ]
+        ranked = sorted(
+            scored_songs,
+            key=lambda item: (item[1], -item[0].id),
+            reverse=True,
+        )
+        return [song for song, _, _ in ranked[:max(0, k)]]
 
     def explain_recommendation(self, user: UserProfile, song: Song) -> str:
-        # TODO: Implement explanation logic
-        return "Explanation placeholder"
+        """Generate a human-readable explanation for why a song is recommended."""
+        user_dict = {
+            "favorite_genre": user.favorite_genre,
+            "favorite_mood": user.favorite_mood,
+            "target_energy": user.target_energy,
+        }
+        score, reasons = score_song(user_dict, song.__dict__)
+        return "; ".join(reasons)
 
 def load_songs(csv_path: str) -> List[Dict]:
     """Load and parse songs from a CSV file, converting numeric fields to float/int."""
@@ -80,8 +100,8 @@ def score_song(user_prefs: Dict, song: Dict) -> Tuple[float, List[str]]:
     reasons: List[str] = []
 
     if favorite_genre and song.get("genre") == favorite_genre:
-        score += 2.0
-        reasons.append("genre match (+2.0)")
+        score += 1.0
+        reasons.append("genre match (+1.0)")
 
     if favorite_mood and song.get("mood") == favorite_mood:
         score += 1.0
@@ -89,8 +109,9 @@ def score_song(user_prefs: Dict, song: Dict) -> Tuple[float, List[str]]:
 
     energy_diff = abs(float(song.get("energy", 0.0)) - target_energy)
     energy_similarity = max(0.0, 1.0 - energy_diff)
-    score += energy_similarity
-    reasons.append(f"energy closeness (+{energy_similarity:.2f})")
+    energy_contribution = 2.0 * energy_similarity
+    score += energy_contribution
+    reasons.append(f"energy closeness (+{energy_contribution:.2f})")
 
     return score, reasons
 
