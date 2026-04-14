@@ -15,8 +15,19 @@ from recommender import load_songs, recommend_songs
 def main() -> None:
     songs = load_songs("data/songs.csv") 
 
-    # Starter example profile
-    user_prefs = {"genre": "pop", "mood": "happy", "energy": 0.8}
+    # Specific taste profile used for song comparisons
+    user_prefs = {
+        "favorite_genre": "lofi",
+        "favorite_mood": "focused",
+        "target_energy": 0.42,
+        "target_tempo_bpm": 82,
+        "target_valence": 0.58,
+        "target_danceability": 0.61,
+        "likes_acoustic": True,
+        "genre": "lofi",
+        "mood": "focused",
+        "energy": 0.42,
+    }
 
     recommendations = recommend_songs(user_prefs, songs, k=5)
 

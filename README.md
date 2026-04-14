@@ -31,6 +31,21 @@ You can include a simple diagram or bullet list if helpful.
 
 Real-world recommendation systems (like Spotify or YouTube) usually combine collaborative filtering (learning from what similar users play, skip, or like) with content-based signals (the attributes of each song), but my simulation prioritizes a simpler, explainable content-based approach. In this version, each Song uses features including genre, mood, energy, tempo_bpm, valence, danceability, and acousticness, while each UserProfile stores favorite_genre, favorite_mood, target_energy, and likes_acoustic. The recommender computes a weighted score for each song by giving strong points for genre and mood matches, then adding similarity points based on how close the song’s numeric features (especially energy) are to the user’s target values. After every song is scored, the system ranks songs from highest to lowest score and returns the top k recommendations as the final list.
 
+Plan: Recommendation Logic Recipe
+Use a weighted single-song score that combines exact category matches (genre, mood) with numeric similarity (energy closeness), then rank all songs by score and return top k. This keeps the system interpretable while still handling near-matches. For your dataset, a balanced strategy is usually strongest because it avoids over-relying on exact labels.
+
+Steps
+Define one-song score with exact genre/mood matches and energy closeness term.
+Choose a weighting strategy (categorical-first, balanced, or energy-first) for your goal.
+Normalize energy similarity with 1−∣energy−target_energy∣ so closer songs score higher.
+Score every song in songs.csv with the same formula.
+Rank by score descending, apply tie-breakers, and return top k.
+
+Data Flow Map (Input → Process → Output)
+
+![alt text](image.png)
+
+This diagram matches the recommender flow: a single song enters the scoring step inside the loop, receives a score, gets added to the candidate list, and then competes in final ranking to determine whether it appears in the top `k` output.
 
 
 ---
